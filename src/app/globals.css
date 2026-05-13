@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 42 33% 97%;
+    --foreground: 214 35% 17%;
+    --card: 0 0% 100%;
+    --card-foreground: 214 35% 17%;
+    --primary: 166 69% 34%;
+    --primary-foreground: 40 60% 98%;
+    --secondary: 47 38% 92%;
+    --secondary-foreground: 214 35% 17%;
+    --muted: 42 25% 93%;
+    --muted-foreground: 215 16% 42%;
+    --accent: 18 89% 58%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 78% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 40 25% 86%;
+    --input: 40 25% 86%;
+    --ring: 166 69% 34%;
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans), sans-serif;
+    background-image:
+      radial-gradient(circle at top left, rgba(255, 255, 255, 0.95), transparent 34%),
+      radial-gradient(circle at top right, rgba(255, 180, 111, 0.18), transparent 22%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(248, 243, 236, 0.9));
+  }
+}
+
+@layer utilities {
+  .bg-mesh {
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(255, 181, 107, 0.22), transparent 26%),
+      radial-gradient(circle at 82% 18%, rgba(18, 168, 132, 0.18), transparent 22%),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(246, 240, 232, 0.94));
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(72, 63, 53, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(72, 63, 53, 0.06) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(18, 168, 132, 0.08);
+  }
+
+  50% {
+    box-shadow: 0 0 0 14px rgba(18, 168, 132, 0);
+  }
+}
